@@ -638,11 +638,16 @@ with tab3:
     ]
     st.dataframe(pd.DataFrame(comp_table), hide_index=True, width='stretch')
 
-    st.markdown("##### 🧪 Walk-Forward Out-of-Sample Holdout Test (Zero Look-Ahead: Train `2021-10..2024-10` → Test Unseen `2024-11..2026-09`)")
+    st.markdown("##### 🧪 Walk-Forward Out-of-Sample Holdout (Train `2021-10..2024-10` only → Test Unseen `2024-11..2026-09`)")
+    st.caption(
+        f"No look-ahead: the train window could not clear the 5.03% hurdle (2022 bear market), so the hurdle was stepped down on TRAIN data only "
+        f"to {holdout['train_hurdle_actually_used']:.2%}, freezing weights {holdout['frozen_weights']}. "
+        "Honest finding: the frozen rule earns less than 5.03% on unseen data - evidence for pilot-only, not full adoption."
+    )
     st.dataframe(
         pd.DataFrame([
             {
-                "Portfolio": "Integrated Constrained (55% SGOV / 45% PEJ / 0% MAR)",
+                "Portfolio": f"Frozen Train-Only Rule ({holdout['frozen_weights']['SGOV']:.0%} SGOV / {holdout['frozen_weights']['PEJ']:.0%} PEJ / {holdout['frozen_weights']['MAR']:.0%} MAR)",
                 "Unseen Holdout Compound Return": f"{holdout['holdout_integrated_optimal']['annualized_return']:.2%}",
                 "Unseen Holdout Volatility": f"{holdout['holdout_integrated_optimal']['annualized_volatility']:.2%}",
                 "Unseen Max Drawdown": f"{holdout['holdout_integrated_optimal']['max_drawdown']:.2%}",

@@ -105,16 +105,17 @@
     "train_period": "2021-10-01 to 2024-10-01 (36 returns)",
     "holdout_period": "2024-11-01 to 2026-09-01 (23 unseen returns)",
     "train_window_had_2022_bear_infeasibility": true,
+    "train_hurdle_actually_used": 0.0353,
     "frozen_weights": {
-      "SGOV": 0.55,
+      "SGOV": 1.0,
       "RXI": 0.0,
-      "PEJ": 0.45,
+      "PEJ": 0.0,
       "MAR": 0.0
     },
     "holdout_integrated_optimal": {
-      "annualized_return": 0.08465145066992208,
-      "annualized_volatility": 0.08317411599290203,
-      "max_drawdown": -0.05863889751266205
+      "annualized_return": 0.04046323232982507,
+      "annualized_volatility": 0.0012707909576440454,
+      "max_drawdown": 0.0
     },
     "holdout_benchmark_60_40": {
       "annualized_return": 0.051112218616902405,

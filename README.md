@@ -45,7 +45,7 @@ streamlit run app.py
 # 4. Run CLI Verification & Regenerate visible_output.json (<0.3s)
 python verify_capstone.py
 
-# 5. Run Full Unit, Integration & Walk-Forward Holdout Test Suite (18 tests)
+# 5. Run Full Unit, Integration & Walk-Forward Holdout Test Suite (20 tests)
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 

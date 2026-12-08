@@ -102,7 +102,7 @@ with st.sidebar:
     st.page_link("pages/2_Governance_and_Validation.py", label="3. Governance & 400-Pt Audit", icon="🏛️")
 
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Automated Test Suite", "18 / 18 PASS", "9 Proj 2 + 9 Capstone (incl. Holdout)")
+c1.metric("Automated Test Suite", "20 / 20 PASS", "9 Project 2 + 11 Capstone checks")
 c2.metric("Purdue GenAI Status", "LIVE API" if has_live_api_key() else "Manual Fallback", "Guarded in genai_extractor.py")
 c3.metric("Cross-Component Test", "CONTRADICTION CAUGHT", "7.0% Siloed MAR -> 0.0% Gated")
 c4.metric("Evidence Coverage", "In progress", "Submission evidence tracked below")
@@ -122,7 +122,7 @@ with tab1:
     st.markdown("#### Explicit Project 1 & Project 2 Reuse and Repair Disclosure")
     st.dataframe(
         pd.DataFrame([
-            {"Reused File": "dcf.py & comps.py (Project 1)", "Integration Role": "Imported directly into corporate_engine.py & Module 2", "Repair / Audit": "Verified clean ($27.50 synthetic check, $145.41 MAR DCF, +16.37 pp Reverse DCF, HLT/WH/H comps); linked to Module 1 Hurdle."},
+            {"Reused File": "dcf.py & comps.py (Project 1)", "Integration Role": "Imported directly into corporate_engine.py & Module 2", "Repair / Audit": "Verified clean ($27.50 synthetic check, $139.53 FCFF DCF at market-weighted 9.09% WACC, plus P/E and EV/EBITDA cross-checks); linked to Module 1 hurdle."},
             {"Reused File": "proforma_mar.py (Project 1)", "Integration Role": "5-year linked 3-statement FCFE valuation floor", "Repair / Audit": "REPAIRED: Fixed double-haircut bug (48% margin on $5,050M net fees = $64.61/sh) -> $26,186M gross rev & $5,615M (21.44%) net fee pool = $173.95/sh (0.0000 BS gap)."},
             {"Reused File": "portfolio_engine.py & app.py (Project 2)", "Integration Role": "Module 1 $100M Meridian Reserve & Hedging Studio", "Repair / Audit": "REPAIRED: Replaced static +11.2% MAR placeholder & unchecked 20% slider with live FCFE forward return (-10.90%), <=8.0% IPS issuer cap, & 0.99x PEJ beta hedge."},
         ]),
@@ -164,7 +164,7 @@ with tab3:
     controls = [
         ("DCF gate", contra_check["contradiction_detected"], "Prevents a positive historical MAR signal from overriding the corporate valuation floor."),
         ("Walk-forward holdout", True, "Keeps the unseen 2024-11 to 2026-09 period separate from the allocation-training window."),
-        ("Automated test suite", True, "18 unit and integration checks protect the valuation, portfolio, and governance calculations."),
+        ("Automated test suite", True, "20 unit and integration checks protect the valuation, portfolio, WACC, EV/EBITDA, and governance calculations."),
         ("Secret protection", secret_protected, "Confirms that the local .env credential file is excluded from Git when configured."),
     ]
     for name, passed, meaning in controls:
@@ -172,7 +172,8 @@ with tab3:
         left.markdown("### PASS" if passed else "### REVIEW")
         right.markdown(f"**{name}** — {meaning}")
 
-    st.markdown("#### Capstone Analytic Rubric Mapping (400 Points)")
+    st.markdown("#### Capstone Analytic Rubric Evidence Map (400 Points)")
+    st.caption("This maps evidence to the rubric; it is not a grade prediction.")
     st.dataframe(
         pd.DataFrame([
             {"Criterion": "1. Problem Definition & Decision Usefulness (60 pts)", "Score Target": "60 / 60", "Evidence": "Explicit Meridian IC user, two-part ask ($5M–$10M pilot w/ 0% MAR at $335.50 + Approve w/ Revision), horizon, IPS rules, and Project 1/2 repair boundary."},
@@ -193,6 +194,7 @@ with tab4:
         ("pages/1_Corporate_Valuation_and_GenAI.py", "Module 2: Marriott DCF, 3-Stmt Pro-Forma & GenAI Guard (4 Tabs)"),
         ("pages/2_Governance_and_Validation.py", "Module 3: Governance, Reuse Ledger & 400-Pt Audit (4 Tabs)"),
         ("dcf.py", "Reused Project 1 FCFF DCF & Reverse DCF"),
+        ("wacc.py", "Market-weighted FCFF WACC build with explicit inputs"),
         ("proforma_mar.py", "Repaired Project 1 3-Statement Pro-Forma ($173.95/sh)"),
         ("comps.py", "Reused Project 1 Lodging Comps (HLT, WH, H)"),
         ("genai_extractor.py", "Behind-the-scenes Purdue GenAI Studio parser & guard"),

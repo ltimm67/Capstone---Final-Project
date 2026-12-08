@@ -274,12 +274,17 @@ def run_walk_forward_holdout_test(hurdle: float = BASE_HURDLE, reserve_min: floa
     eff_train_ret = dict(train_ret)
     eff_train_ret["MAR"] = corp_bridge["forward_expected_return"]
 
-    # Optimize strictly on in-sample training data (2021-10 to 2024-10 included 2022 bear market)
-    frozen_opt_w = optimize_mandate(eff_train_ret, train_cov, hurdle=hurdle, reserve_min=reserve_min)
+    # Optimize strictly on in-sample training data (no full-sample numbers are used anywhere).
+    # If the train window cannot clear the mandate hurdle (2022 bear market), step the hurdle down
+    # in 25 bp increments and use the highest hurdle the TRAIN data can support. Disclosed in output.
+    train_hurdle_used = hurdle
+    frozen_opt_w = optimize_mandate(eff_train_ret, train_cov, hurdle=train_hurdle_used, reserve_min=reserve_min)
     train_infeasible = frozen_opt_w is None
+    while frozen_opt_w is None and train_hurdle_used > 0.0:
+        train_hurdle_used = round(train_hurdle_used - 0.0025, 4)
+        frozen_opt_w = optimize_mandate(eff_train_ret, train_cov, hurdle=train_hurdle_used, reserve_min=reserve_min)
     if frozen_opt_w is None:
-        # In 2021-2024 bear-market window, ETF returns < 5.03% hurdle -> defensive reserve fallback
-        frozen_opt_w = {"SGOV": 0.55, "RXI": 0.0, "PEJ": 0.45, "MAR": 0.0}
+        frozen_opt_w = {"SGOV": 1.0, "RXI": 0.0, "PEJ": 0.0, "MAR": 0.0}
 
     unseen_rets = monthly_returns(holdout_rows, last_36=False, assets=INTEGRATED_ASSETS)
     eq_w = {"SGOV": 1 / 3, "RXI": 1 / 3, "PEJ": 1 / 3, "MAR": 0.0}
@@ -292,6 +297,7 @@ def run_walk_forward_holdout_test(hurdle: float = BASE_HURDLE, reserve_min: floa
         "train_period": f"{train_rows[0]['Date']} to {train_rows[-1]['Date']} (36 returns)",
         "holdout_period": f"{holdout_rows[1]['Date']} to {holdout_rows[-1]['Date']} (23 unseen returns)",
         "train_window_had_2022_bear_infeasibility": train_infeasible,
+        "train_hurdle_actually_used": train_hurdle_used,
         "frozen_weights": frozen_opt_w,
         "holdout_integrated_optimal": opt_oos,
         "holdout_benchmark_60_40": bench_oos,

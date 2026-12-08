@@ -33,5 +33,5 @@
 - [x] Cross-component contradiction test implemented and verified (`tests/test_capstone.py`).
 - [x] Independent risk-free-rate source check documented (`docs/independent-source-check.md`); corrected `DGS10` input is used by `wacc.py`.
 - [x] `.env` is excluded via `.gitignore`; `.env.example` committed cleanly with zero secrets.
-- [ ] Complete AI-off prediction in `docs/validation-and-ai-use.md`, commit before running shock, then record post-run result.
+- [x] AI-off prediction committed before the `$155.00/sh` MAR run; post-run result and diagnosis recorded in `docs/validation-and-ai-use.md` (pre-run commit `75f5b54`).
 - [ ] Record Videos 1, 2, and 3 (face on camera, Video 3 opens with live Streamlit app) and save corrected `.txt` transcripts.
