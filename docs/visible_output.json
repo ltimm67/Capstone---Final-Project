@@ -1,0 +1,134 @@
+{
+  "as_of_boundary": {
+    "corporate_filing": "Marriott FY2025 Form 10-K (filed 2026-02-10, Accession 0001048286-26-000007)",
+    "equity_price_date": "2026-09-10 ($335.50/sh)",
+    "risk_free_rate": "2026-09-30 DGS10 5.29%, independently matched to U.S. Treasury 10-year par yield",
+    "etf_and_mar_return_window": "2021-10-01 to 2026-09-01 (60 completed monthly observations)",
+    "prices_csv_sha256": "710781cb889972aa13609ead57f8caa26c8a676939fc54e03af4fee8d48bf010"
+  },
+  "known_answer_checks": {
+    "lab05_training_dcf_vps": 27.4974,
+    "mar_unlinked_fcff_dcf_vps": 139.53,
+    "mar_legacy_unrepaired_proforma_vps": 64.61,
+    "mar_repaired_proforma_fcfe_vps": 173.95,
+    "mar_genai_guarded_downside_fcfe_vps": 124.48,
+    "mar_ev_ebitda_cross_check_vps": 272.51,
+    "fcff_wacc": 0.09089
+  },
+  "genai_guard_summary": {
+    "file_and_function": "genai_extractor.py :: extract_marriott_downside_shocks & validate_and_guard_ai_output",
+    "interventions_count": 2,
+    "audit_flags": [
+      "CORRECTION [10-K Balance-Sheet Audit]: AI reported fy2025_10k_debt_m=16,900.0 (mixing Q2 2026 earnings release debt ($16.9B) into FY2025 10-K). Guard enforced audited FY2025 Form 10-K Note 11 debt of $16,211.0M.",
+      "CORRECTION [Pass-Through Revenue Contamination]: AI used 'gross_revenue' and proposed a -4.50 pp margin haircut. Because $19,139M of Marriott's $26,186M gross revenue is zero-margin pass-through reimbursed hotel payroll, an unscaled shock distorts net fee economics. Guard normalized denominator to 'net_fee_pool' and bounded haircut at -1.50 pp (-150 bps)."
+    ],
+    "guarded_shocks": {
+      "fy2025_10k_debt_m": 16211.0,
+      "margin_denominator_used": "net_fee_pool",
+      "revpar_growth_shock_pp": -0.02,
+      "net_fee_margin_haircut_pp": -0.015,
+      "wacc_spread_shock_bps": 85,
+      "primary_risk_drivers": [
+        "International RevPAR contraction (-0.5% in Q2 2026) from Middle East regional travel disruption",
+        "Refinancing rate exposure on elevated leverage ($16.2B-$16.9B debt vs $385M-$500M cash and negative book equity)",
+        "Decelerating domestic U.S. & Canada RevPAR (+0.7% in FY2025) pressuring incentive management fees"
+      ],
+      "recommended_hedge_focus": "Offset cyclical travel/consumer beta via leisure/discretionary ETF underweight and hold short-duration Treasury bills against refinancing spread widening."
+    }
+  },
+  "hedging_summary": {
+    "mar_standalone_vol": 0.2613382174376768,
+    "pej_hedge": {
+      "instrument": "PEJ (U.S. Leisure & Entertainment ETF)",
+      "ols_beta": 0.9944929871154153,
+      "correlation": 0.8073330299544832,
+      "variance_explained_r2": 0.6517866212554865,
+      "hedged_idiosyncratic_vol": 0.15421465658203068,
+      "vol_reduction_pct": 0.4099039241407264,
+      "short_or_underweight_dollars": 7955943.9
+    },
+    "rxi_hedge": {
+      "instrument": "RXI (Global Consumer Discretionary ETF)",
+      "ols_beta": 0.8766345092259754,
+      "correlation": 0.6396048233508717,
+      "variance_explained_r2": 0.4090943300536997,
+      "hedged_idiosyncratic_vol": 0.20089170425569422,
+      "vol_reduction_pct": 0.23129611036088782,
+      "short_or_underweight_dollars": 7013076.07
+    },
+    "recommended_sector_hedge_ticker": "PEJ",
+    "recommended_hedge_ratio": 0.9944929871154153,
+    "recommended_hedge_dollars_on_8m": 7955943.9,
+    "sgov_barbell_cash_share_for_10pct_vol": 0.6173540901118004,
+    "ips_implementation_note": "Because Meridian's IPS enforces a strict Long-Only rule (no outright shorting without board derivative signoff), hedging a $8.0M MAR position is executed via (1) displacing/underweighting $7.96M of PEJ exposure from the equity budget (avoiding cyclical consumer/travel double-counting), and (2) pairing MAR with a 61.7% SGOV Treasury buffer to hedge DCF rate-duration compression."
+  },
+  "cross_component_contradiction": {
+    "contradiction_detected": true,
+    "siloed_historical_mar_return": 0.2058206045618523,
+    "siloed_mar_weight": 0.07,
+    "corporate_fcfe_vps": 173.9530920341291,
+    "corporate_forward_mar_return": -0.11460432987048269,
+    "integrated_mar_weight_at_335_50": 0.0,
+    "integrated_mar_weight_on_160_pullback": 0.01,
+    "diagnosis": "Siloed optimizer sees MAR's 20.58% trailing 60m return and allocates 7.0% ($7.0M). Corporate engine proves MAR at $335.50 trades +92.9% above its $173.95 FCFE floor (-11.46% implied forward return), blocking the allocation (0.0% MAR) until severe pullback (e.g., at $160/sh, MAR allocation opens to 1.0%)."
+  },
+  "shared_rate_shock_469_bps": {
+    "new_hurdle": 0.0469,
+    "new_corporate_ke": 0.0856,
+    "new_mar_repaired_fcfe_vps": 184.1,
+    "new_portfolio_weights": {
+      "SGOV": 0.7,
+      "RXI": 0.0,
+      "PEJ": 0.3,
+      "MAR": 0.0
+    }
+  },
+  "integrated_optimal_portfolio_60m": {
+    "weights": {
+      "SGOV": 0.55,
+      "RXI": 0.0,
+      "PEJ": 0.45,
+      "MAR": 0.0
+    },
+    "metrics": {
+      "gross_return": 0.0516,
+      "net_return": 0.0501,
+      "volatility": 0.096,
+      "sharpe": 0.1439,
+      "normal_var_95": -0.1062,
+      "reserve": 0.55,
+      "pilot_net_return": 0.0515
+    },
+    "sgov_36m_window_jump": 0.4
+  },
+  "walk_forward_holdout": {
+    "train_period": "2021-10-01 to 2024-10-01 (36 returns)",
+    "holdout_period": "2024-11-01 to 2026-09-01 (23 unseen returns)",
+    "train_window_had_2022_bear_infeasibility": true,
+    "frozen_weights": {
+      "SGOV": 0.55,
+      "RXI": 0.0,
+      "PEJ": 0.45,
+      "MAR": 0.0
+    },
+    "holdout_integrated_optimal": {
+      "annualized_return": 0.08465145066992208,
+      "annualized_volatility": 0.08317411599290203,
+      "max_drawdown": -0.05863889751266205
+    },
+    "holdout_benchmark_60_40": {
+      "annualized_return": 0.051112218616902405,
+      "annualized_volatility": 0.08819740998848366,
+      "max_drawdown": -0.05762644941655415
+    },
+    "holdout_equal_weight": {
+      "annualized_return": 0.07855804301713554,
+      "annualized_volatility": 0.10253313697764992,
+      "max_drawdown": -0.06852804866496198
+    }
+  },
+  "two_part_recommendation": {
+    "part_1_investment_action": "CONDITIONAL PILOT (5%\u201310% Reserve Tranche = $5M\u2013$10M in 55% SGOV / 45% PEJ) & WATCH / DEFER MAR (0.0% Weight at $335.50 vs $173.95 FCFE Floor). Pre-authorize up to 5%\u20138% MAR only on pullback <= $220.",
+    "part_2_system_governance": "APPROVE WITH REVISION (Approve for Fiduciary Valuation Gating, Contradiction Detection & Pilot Monitoring; Defer Unsupervised Full-$100M Auto-Execution pending covariance shrinkage and live quarterly XBRL feed)."
+  }
+}

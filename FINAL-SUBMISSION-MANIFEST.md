@@ -1,0 +1,37 @@
+# Capstone Final Submission Manifest
+
+**Course:** FIN 43900: Artificial Intelligence in Financial Practice (Fall 2026)  
+**Lead Analyst:** Lucas Timm  
+**Integrated Decision Scope:** Marriott International (`MAR`) Corporate Valuation × Meridian Foundation \$100M Reserve Mandate  
+
+---
+
+| Required Item | Final Location |
+|---|---|
+| **GitHub repository** | `[TODO: https://github.com/ltimm67/Capstone-Integrated-System]` |
+| **App source and launch README** | `[TODO: .../blob/main/README.md]` |
+| **Embedded Generative-AI component (named by file & function)** | `genai_extractor.py :: extract_marriott_downside_shocks()` & `genai_extractor.py :: validate_and_guard_ai_output()` (`[TODO: .../blob/main/genai_extractor.py]`) |
+| **Visible executed output** | `[TODO: .../blob/main/visible_output.json]` |
+| **Decision memo (`docs/decision-memo.md`)** | `[TODO: .../blob/main/docs/decision-memo.md]` |
+| **Validation and AI-use record, including Locked Record (`docs/validation-and-ai-use.md`)** | `[TODO: .../blob/main/docs/validation-and-ai-use.md]` |
+| **Independent source check (`docs/independent-source-check.md`)** | `[TODO: .../blob/main/docs/independent-source-check.md]` |
+| **Launch-post draft (~800 words, `docs/launch-post.md`)** | `[TODO: .../blob/main/docs/launch-post.md]` |
+| **Video 1 — how you built it with AI (≤6:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
+| **Video 1 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-1.txt]` |
+| **Video 2 — technical overview (≤10:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
+| **Video 2 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-2.txt]` |
+| **Video 3 — committee presentation, opening with live app (≤8:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
+| **Video 3 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-3.txt]` |
+
+---
+
+## Pre-Submission Cold Check Checklist
+
+- [x] Both mandatory opening statements open `README.md`, `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, and `docs/launch-post.md`.
+- [x] Corporate component (`corporate_engine.py`) and Investment component (`portfolio_engine.py`) pass material inputs two ways (`integration_engine.py`).
+- [x] Load-bearing behind-the-scenes GenAI component (`genai_extractor.py`) runs with Purdue GenAI Studio API + offline Admissible Manual Protocol fallback + deterministic guard.
+- [x] Cross-component contradiction test implemented and verified (`tests/test_capstone.py`).
+- [x] Independent risk-free-rate source check documented (`docs/independent-source-check.md`); corrected `DGS10` input is used by `wacc.py`.
+- [x] `.env` is excluded via `.gitignore`; `.env.example` committed cleanly with zero secrets.
+- [ ] Complete AI-off prediction in `docs/validation-and-ai-use.md`, commit before running shock, then record post-run result.
+- [ ] Record Videos 1, 2, and 3 (face on camera, Video 3 opens with live Streamlit app) and save corrected `.txt` transcripts.
