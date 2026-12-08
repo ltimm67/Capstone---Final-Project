@@ -8,14 +8,14 @@
 
 | Required Item | Final Location |
 |---|---|
-| **GitHub repository** | `[TODO: https://github.com/ltimm67/Capstone-Integrated-System]` |
-| **App source and launch README** | `[TODO: .../blob/main/README.md]` |
-| **Embedded Generative-AI component (named by file & function)** | `genai_extractor.py :: extract_marriott_downside_shocks()` & `genai_extractor.py :: validate_and_guard_ai_output()` (`[TODO: .../blob/main/genai_extractor.py]`) |
-| **Visible executed output** | `[TODO: .../blob/main/visible_output.json]` |
-| **Decision memo (`docs/decision-memo.md`)** | `[TODO: .../blob/main/docs/decision-memo.md]` |
-| **Validation and AI-use record, including Locked Record (`docs/validation-and-ai-use.md`)** | `[TODO: .../blob/main/docs/validation-and-ai-use.md]` |
-| **Independent source check (`docs/independent-source-check.md`)** | `[TODO: .../blob/main/docs/independent-source-check.md]` |
-| **Launch-post draft (~800 words, `docs/launch-post.md`)** | `[TODO: .../blob/main/docs/launch-post.md]` |
+| **GitHub repository** | [Capstone---Final-Project](https://github.com/ltimm67/Capstone---Final-Project) |
+| **App source and launch README** | [README.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/README.md) |
+| **Embedded Generative-AI component (named by file & function)** | `genai_extractor.py :: extract_marriott_downside_shocks()` & `genai_extractor.py :: validate_and_guard_ai_output()` ([source](https://github.com/ltimm67/Capstone---Final-Project/blob/master/genai_extractor.py)) |
+| **Visible executed output** | [visible_output.json](https://github.com/ltimm67/Capstone---Final-Project/blob/master/visible_output.json) |
+| **Decision memo (`docs/decision-memo.md`)** | [decision-memo.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/decision-memo.md) |
+| **Validation and AI-use record, including Locked Record (`docs/validation-and-ai-use.md`)** | [validation-and-ai-use.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/validation-and-ai-use.md) |
+| **Independent source check (`docs/independent-source-check.md`)** | [independent-source-check.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/independent-source-check.md) |
+| **Launch-post draft (~800 words, `docs/launch-post.md`)** | [launch-post.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/launch-post.md) |
 | **Video 1 — how you built it with AI (≤6:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
 | **Video 1 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-1.txt]` |
 | **Video 2 — technical overview (≤10:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
