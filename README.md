@@ -6,6 +6,24 @@
 
 ---
 
+## Grader Evidence Map
+
+| Rubric question | Fastest evidence |
+|---|---|
+| Does the app run and show a decision? | [Quickstart](#quickstart-stranger-standard-runs-offline-or-with-purdue-genai-key) and [visible output](visible_output.json) |
+| Is corporate finance materially connected to the portfolio decision? | [`integration_engine.py`](integration_engine.py) and [`tests/test_capstone.py`](tests/test_capstone.py) |
+| Was Project 1 reused and repaired? | [`corporate_engine.py`](corporate_engine.py), [`proforma_mar.py`](proforma_mar.py), and [`docs/decision-memo.md`](docs/decision-memo.md) |
+| Is FCFF discounted correctly and independently checked? | [`wacc.py`](wacc.py), [`comps.py`](comps.py), and [`docs/independent-source-check.md`](docs/independent-source-check.md) |
+| Is the GenAI component load-bearing and guarded? | [`genai_extractor.py`](genai_extractor.py) and [`docs/validation-and-ai-use.md`](docs/validation-and-ai-use.md) |
+| Is there a committed changed-input record? | Pre-run commit `75f5b54`, post-run commit `fb75657`, and [the Locked Record](docs/validation-and-ai-use.md#4-locked-changed-input-record-end-to-end-protocol) |
+| Can the result be reproduced? | `python verify_capstone.py`, the 20-test suite, and the cold-run receipt |
+
+## Optional Browser Deployment
+
+The repository is ready for Streamlit Community Cloud. Create an app from this GitHub repository, select branch `master`, and set the main file to `app.py`. No secret is needed for the default manual-protocol fallback. If a live Purdue API key is added later, store it only in Streamlit's secret manager; never commit it.
+
+---
+
 ## Executive Decision Summary & Visible Output (Stranger Standard)
 
 **Committee Ask:** Should the **Meridian Foundation Investment Committee** initiate a corporate equity sleeve in **Marriott International, Inc. (`MAR`)** within its **\$100M Reserve Mandate**, and should the committee **approve, revise, defer, or reject** this integrated system for ongoing decision use?

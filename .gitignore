@@ -12,3 +12,6 @@ venv/
 .yfinance-cache/
 .pytest_cache/
 streamlit-*.log
+
+# Local one-time GenAI protocol-capture helper (not required for submission)
+_capture_real_protocol.py

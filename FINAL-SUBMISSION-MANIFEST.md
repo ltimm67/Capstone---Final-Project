@@ -16,6 +16,7 @@
 | **Validation and AI-use record, including Locked Record (`docs/validation-and-ai-use.md`)** | [validation-and-ai-use.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/validation-and-ai-use.md) |
 | **Independent source check (`docs/independent-source-check.md`)** | [independent-source-check.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/independent-source-check.md) |
 | **Launch-post draft (~800 words, `docs/launch-post.md`)** | [launch-post.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/launch-post.md) |
+| **Video recording guide (preparation only; not a transcript)** | [video-recording-notes.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/video-recording-notes.md) |
 | **Video 1 — how you built it with AI (≤6:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
 | **Video 1 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-1.txt]` |
 | **Video 2 — technical overview (≤10:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
