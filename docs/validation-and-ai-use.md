@@ -54,7 +54,7 @@ Executed via `python -m unittest discover -s tests -p "test_*.py" -v` (**20 test
 
 ## 4. Locked Changed-Input Record (End-to-End Protocol)
 
-> **Human-authored section.** The prediction below must be written by me with AI closed and committed to Git *before* I run the shock. It is intentionally left blank in this draft.
+> **Human-authored section.** I wrote the prediction below with AI closed and committed it to Git *before* running the shock.
 
 | Field | Pre-Run / Post-Run Evidence |
 |---|---|
