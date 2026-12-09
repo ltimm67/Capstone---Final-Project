@@ -188,9 +188,9 @@ with nav_c3:
 with nav_c4:
     with st.expander("⚖️ AI & Educational Scope Disclosures", expanded=False):
         st.caption(
-            "**AI Disclosure:** Built with Google Antigravity (code/UI) and behind-the-scenes Purdue RCAC GenAI Studio "
-            "(`llama3.1` in `genai_extractor.py`) guarded by deterministic Python checks. All financial repairs, assumptions, "
-            "and decisions are Lucas Timm's. **Scope:** FIN 43900 educational evaluation only; not investment advice."
+            "**AI Disclosure:** AI (Google Antigravity: Gemini/Claude) helped write the code, tests, UI and first drafts of the documents; "
+            "Purdue RCAC GenAI Studio (`llama3.1`) is called inside `genai_extractor.py` behind a deterministic guard. I reviewed and corrected the output. "
+            "**Scope:** The analysis and decision are mine; education only, not investment advice."
         )
         st.divider()
         st.markdown("**Quick glossary**")

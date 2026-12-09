@@ -1,17 +1,17 @@
 {
   "protocol_metadata": {
-    "mode": "Admissible Manual & Verified Fallback Protocol",
-    "platform": "Purdue RCAC GenAI Studio (https://genai.rcac.purdue.edu)",
-    "model_requested": "llama3.1:latest",
-    "interaction_date": "2026-12-01",
-    "as_of_filing_boundary": "Marriott FY2025 Form 10-K (filed 2026-02-10, Accession 0001048286-26-000007) & Q2 2026 Release (2026-08-03)"
+    "mode": "ILLUSTRATIVE OFFLINE FIXTURE authored by the analyst (NOT a captured model response)",
+    "purpose": "Lets a grader run the app without an API key and exercises validate_and_guard_ai_output() on a realistic contaminated payload.",
+    "platform_for_live_route": "Purdue RCAC GenAI Studio (https://genai.rcac.purdue.edu), model llama3.1:latest",
+    "as_of_filing_boundary": "Marriott FY2025 Form 10-K (filed 2026-02-10, Accession 0001048286-26-000007) & Q2 2026 Release (2026-08-03)",
+    "real_live_observations": "See docs/validation-and-ai-use.md Section 3 for the errors the live model actually produced on 2026-12-01 and 2026-12-06."
   },
   "filing_excerpt": "ITEM 7 MD&A & ITEM 1A RISK FACTORS (2025 FORM 10-K) + Q2 2026 UPDATE: Marriott International operates an asset-light lodging franchise and management model across 9,805 properties (1,779,936 rooms). In FY2025, GAAP Gross Total Revenues were $26,186 million, including $19,139 million of pass-through reimbursed costs and $1,432 million of owned/leased expenses, leaving a $5,615 million net operating fee pool (21.44% of gross revenue; $5,303 million net fee revenues). Worldwide RevPAR grew 2.0% in 2025 (0.7% U.S. & Canada; 5.1% international). In Q2 2026, worldwide RevPAR rose 3.4%, but international RevPAR contracted -0.5% due to Middle East geopolitical headwinds. Year-end FY2025 Form 10-K total debt stood at $16,211 million against $385 million unrestricted cash (negative -$3,842 million shareholders' equity from cumulative share buybacks); by Q2 2026, total debt rose to approximately $16,900 million with rising interest expense.",
   "exact_system_prompt": "You are an institutional credit and equity risk parser. Read the SEC filing excerpt for Marriott International (MAR) and output ONLY valid JSON matching this exact schema (express all percentage shocks as DECIMALS, e.g. -0.020 for -2.0%, -0.015 for -1.5%): {\"fy2025_10k_debt_m\": float, \"margin_denominator_used\": \"gross_revenue\" | \"net_fee_pool\", \"revpar_growth_shock_pp\": float, \"net_fee_margin_haircut_pp\": float, \"wacc_spread_shock_bps\": int, \"primary_risk_drivers\": [str], \"recommended_hedge_focus\": str}. Translate qualitative lodging, regional RevPAR, and debt refinancing disclosures into conservative downside scenario shocks.",
   "raw_ai_output": {
     "fy2025_10k_debt_m": 16900.0,
     "margin_denominator_used": "gross_revenue",
-    "revpar_growth_shock_pp": -0.020,
+    "revpar_growth_shock_pp": -0.02,
     "net_fee_margin_haircut_pp": -0.045,
     "wacc_spread_shock_bps": 85,
     "primary_risk_drivers": [
@@ -21,5 +21,5 @@
     ],
     "recommended_hedge_focus": "Offset cyclical travel/consumer beta via leisure/discretionary ETF underweight and hold short-duration Treasury bills against refinancing spread widening."
   },
-  "human_audit_note": "Raw LLM output committed two classic financial parsing errors caught by validate_and_guard_ai_output(): (1) Date/period mixing: reported Q2 2026 press-release debt ($16,900M) inside the fy2025_10k_debt_m field instead of audited FY2025 Form 10-K debt ($16,211M); (2) Pass-through denominator contamination: set margin_denominator_used='gross_revenue' and proposed a -4.50 percentage point (-450 bps) margin haircut, which if applied to Marriott's 21.44% net fee margin on $26,186M gross revenue (contaminated by $19,139M pass-through reimbursed hotel payroll) would wipe out 21% of total fee profit overnight. Guard corrected debt to $16,211.0M and clamped the net fee margin haircut to -1.50 percentage points (-150 bps)."
+  "raw_ai_output_label": "Analyst-authored illustrative payload modeled on the error types the live model produced; not model output."
 }

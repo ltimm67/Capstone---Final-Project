@@ -1,8 +1,8 @@
 # Why Siloed Portfolio Optimizers Buy Overvalued Stocks — And How Joining Corporate DCF with Mandate Governance Fixed Ours
 
 > **Mandatory AI & Authorship Statements:**  
-> 1. **AI Assistance Disclosure:** I used **Google Antigravity (Gemini / Claude)** for module integration, test scaffolding, and UI layout, and embedded **Purdue RCAC GenAI Studio (`llama3.1`)** behind the scenes (`genai_extractor.py`) to extract structured downside stress shocks from SEC Form 10-K prose behind a deterministic validation guard. All financial modeling repairs, valuation assumptions, hedging designs, and final committee decisions are my own.  
-> 2. **Educational Scope Disclaimer:** Built for academic evaluation in **FIN 43900 (Purdue University)**; educational decision support only, not individualized investment advice.
+> 1. **AI Assistance Disclosure:** I used **Google Antigravity (Gemini / Claude models)** to help write and refactor the code, tests, Streamlit interface, and first drafts of these documents, and **Purdue RCAC GenAI Studio (`llama3.1`)** inside the app (`genai_extractor.py`) to parse 10-K risk text into stress parameters behind a deterministic guard. I reviewed, tested, and corrected the AI output; corrections are logged in `docs/validation-and-ai-use.md`.  
+> 2. **Analyst Responsibility & Scope:** The analysis and the decision are mine. This is education, not investment advice (FIN 43900, Purdue University).
 
 ---
 

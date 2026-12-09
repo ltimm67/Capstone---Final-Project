@@ -240,7 +240,7 @@ def extract_marriott_downside_shocks(prefer_live_api: bool = True) -> dict:
 
     guard_res = validate_and_guard_ai_output(protocol["raw_ai_output"])
     return {
-        "execution_mode": "Admissible Manual Protocol (Verified Fallback)",
+        "execution_mode": "Offline Illustrative Fixture (no live model call; analyst-authored sample payload)",
         "fallback_reason": fallback_reason,
         "exact_prompt": system_prompt,
         "filing_excerpt": filing_excerpt,

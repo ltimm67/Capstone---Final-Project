@@ -17,12 +17,12 @@
 | **Independent source check (`docs/independent-source-check.md`)** | [independent-source-check.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/independent-source-check.md) |
 | **Launch-post draft (~800 words, `docs/launch-post.md`)** | [launch-post.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/launch-post.md) |
 | **Video recording guide (preparation only; not a transcript)** | [video-recording-notes.md](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/video-recording-notes.md) |
-| **Video 1 — how you built it with AI (≤6:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
-| **Video 1 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-1.txt]` |
-| **Video 2 — technical overview (≤10:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
-| **Video 2 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-2.txt]` |
-| **Video 3 — committee presentation, opening with live app (≤8:00)** | `[TODO: Unlisted/Public YouTube URL — Title & Duration]` |
-| **Video 3 corrected transcript** | `[TODO: .../blob/main/docs/transcript-video-3.txt]` |
+| **Video 1 — how you built it with AI (≤6:00)** | [Watch on YouTube](https://youtu.be/1paSGtZrghM) |
+| **Video 1 transcript** | [transcript-video-1.docx](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/transcript-video-1.docx) |
+| **Video 2 — technical overview (≤10:00)** | [Watch on YouTube](https://youtu.be/7aDnIV7Sv_A) |
+| **Video 2 transcript** | [transcript-video-2.docx](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/transcript-video-2.docx) |
+| **Video 3 — committee presentation, opening with live app (≤8:00)** | [Watch on YouTube](https://youtu.be/QtcgBmBWZ10) |
+| **Video 3 transcript** | [transcript-video-3.docx](https://github.com/ltimm67/Capstone---Final-Project/blob/master/docs/transcript-video-3.docx) |
 
 ---
 
@@ -35,4 +35,5 @@
 - [x] Independent risk-free-rate source check documented (`docs/independent-source-check.md`); corrected `DGS10` input is used by `wacc.py`.
 - [x] `.env` is excluded via `.gitignore`; `.env.example` committed cleanly with zero secrets.
 - [x] AI-off prediction committed before the `$155.00/sh` MAR run; post-run result and diagnosis recorded in `docs/validation-and-ai-use.md` (pre-run commit `fd09fe5`).
-- [ ] Record Videos 1, 2, and 3 (face on camera, Video 3 opens with live Streamlit app) and save corrected `.txt` transcripts.
+- [x] Record Videos 1, 2, and 3 and publish the linked YouTube presentations.
+- [x] Save Video 1–3 transcript files in `docs/` and link them above.

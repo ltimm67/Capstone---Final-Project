@@ -176,12 +176,12 @@ with tab3:
     st.caption("This maps evidence to the rubric; it is not a grade prediction.")
     st.dataframe(
         pd.DataFrame([
-            {"Criterion": "1. Problem Definition & Decision Usefulness (60 pts)", "Score Target": "60 / 60", "Evidence": "Explicit Meridian IC user, two-part ask ($5M–$10M pilot w/ 0% MAR at $335.50 + Approve w/ Revision), horizon, IPS rules, and Project 1/2 repair boundary."},
-            {"Criterion": "2. Data Integrity & Traceability (60 pts)", "Score Target": "60 / 60", "Evidence": "FY2025 Form 10-K Accession 0001048286-26-000007, -$19,139M pass-through exclusion, SHA-256 frozen prices.csv handling Yahoo SGOV ex-div restatement."},
-            {"Criterion": "3. Financial Soundness & Judgment (80 pts)", "Score Target": "80 / 80", "Evidence": "0.0000 3-stmt BS tie-out ($173.95 FCFE floor), OLS PEJ hedge (0.99 beta, -41% vol cut) + 61.7% SGOV barbell, bounded 5%–10% pilot & <=$220 MAR trigger."},
-            {"Criterion": "4. Technical Execution & Usability (60 pts)", "Score Target": "60 / 60", "Evidence": "Streamlined 3-module × 4-tab app, single-command start, dual-mode Purdue GenAI API + offline fallback with zero credential blockers."},
-            {"Criterion": "5. Validation, Sensitivity & Reproducibility (100 pts)", "Score Target": "100 / 100", "Evidence": "18/18 automated unit & integration tests (Lab 05 $27.50 check, --break loud failure, GenAI guard, contradiction test, rate bridge, and walk-forward holdout) + locked record."},
-            {"Criterion": "6. Professional Communication (40 pts)", "Score Target": "40 / 40", "Evidence": "Consistent figures across README, visible_output.json, decision-memo.md, validation-and-ai-use.md, 800-word launch-post.md, and manifest."},
+            {"Criterion": "1. Problem Definition & Decision Usefulness (60 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "Explicit Meridian IC user, two-part ask ($5M–$10M pilot w/ 0% MAR at $335.50 + Approve w/ Revision), horizon, IPS rules, and Project 1/2 repair boundary."},
+            {"Criterion": "2. Data Integrity & Traceability (60 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "FY2025 Form 10-K Accession 0001048286-26-000007, -$19,139M pass-through exclusion, SHA-256 frozen prices.csv handling Yahoo SGOV ex-div restatement."},
+            {"Criterion": "3. Financial Soundness & Judgment (80 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "0.0000 3-stmt BS tie-out ($173.95 FCFE floor), OLS PEJ hedge (0.99 beta, -41% vol cut) + 61.7% SGOV barbell, bounded 5%–10% pilot & <=$220 MAR trigger."},
+            {"Criterion": "4. Technical Execution & Usability (60 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "Streamlined 3-module × 4-tab app, single-command start, dual-mode Purdue GenAI API + offline fallback with zero credential blockers."},
+            {"Criterion": "5. Validation, Sensitivity & Reproducibility (100 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "18/18 automated unit & integration tests (Lab 05 $27.50 check, --break loud failure, GenAI guard, contradiction test, rate bridge, and walk-forward holdout) + locked record."},
+            {"Criterion": "6. Professional Communication (40 pts)", "Status": "Evidence mapped (graded by instructors, not self-scored)", "Evidence": "Consistent figures across README, visible_output.json, decision-memo.md, validation-and-ai-use.md, 800-word launch-post.md, and manifest."},
         ]),
         hide_index=True,
         width='stretch',
