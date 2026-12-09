@@ -124,10 +124,9 @@ def main() -> None:
         "two_part_recommendation": base["recommendation"],
     }
 
-    for out_file in (root / "visible_output.json", root / "docs" / "visible_output.json"):
-        out_file.parent.mkdir(parents=True, exist_ok=True)
-        out_file.write_text(json.dumps(artifact, indent=2), encoding="utf-8")
-    print(f"\n[SAVED] Wrote Stranger-Standard output to {root / 'visible_output.json'}")
+    out_file = root / "visible_output.json"
+    out_file.write_text(json.dumps(artifact, indent=2), encoding="utf-8")
+    print(f"\n[SAVED] Wrote Stranger-Standard output to {out_file}")
 
 
 if __name__ == "__main__":
