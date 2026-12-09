@@ -15,7 +15,7 @@
 | Was Project 1 reused and repaired? | [`corporate_engine.py`](corporate_engine.py), [`proforma_mar.py`](proforma_mar.py), and [`docs/decision-memo.md`](docs/decision-memo.md) |
 | Is FCFF discounted correctly and independently checked? | [`wacc.py`](wacc.py), [`comps.py`](comps.py), and [`docs/independent-source-check.md`](docs/independent-source-check.md) |
 | Is the GenAI component load-bearing and guarded? | [`genai_extractor.py`](genai_extractor.py) and [`docs/validation-and-ai-use.md`](docs/validation-and-ai-use.md) |
-| Is there a committed changed-input record? | Pre-run commit `75f5b54`, post-run commit `fb75657`, and [the Locked Record](docs/validation-and-ai-use.md#4-locked-changed-input-record-end-to-end-protocol) |
+| Is there a committed changed-input record? | Pre-run commit `fd09fe5`, post-run commit `5fd9715`, and [the Locked Record](docs/validation-and-ai-use.md#4-locked-changed-input-record-end-to-end-protocol) |
 | Can the result be reproduced? | `python verify_capstone.py`, the 20-test suite, and the cold-run receipt |
 
 ## Optional Browser Deployment
